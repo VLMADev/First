@@ -1,17 +1,51 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1 maximum-scale=1 minimum-scale=1">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1 maximum-scale=1 minimum-scale=1" />
     <title>Document</title>
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/normalize.css" />
+    <link rel="stylesheet" href="css/globals.css" />
+    <link rel="stylesheet" href="css/style.css" />
 </head>
+
 <body>
-    <div class="box">
-        <h1 id="top">Заголовок</h1>
-        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Obcaecati, molestiae!</p>
-    </div>
-    <a href="#" class="link">Cсылка</a>
+    <header class="header">
+        <div class="container">
+            <section class="logo">
+                <h1 class="logo__title">
+                    <a href="#" class="logo__link"> <img class="logo__img" src="/image/logo.png" alt="logo" />FitTrack
+                    </a>
+                </h1>
+            </section>
+            <nav class="menu">
+                <a href="#" class="menu__item">Для спортсменов</a>
+                <a href="#" class="menu__item">Для тренеров</a>
+                <a href="#" class="menu__item">Прогресс</a>
+                <a href="#" class="menu__item">Цены</a>
+            </nav>
+            <section class="login">
+                <button class="login__link">Войти</button>
+                <a href="#" class="login__link">Открыть в Telegram</a>
+            </section>
+        </div>
+    </header>
+
+    <main>
+       
+    </main>
+    <footer></footer>
 </body>
+
 </html>
+<!-- 
+section: там где можно добавить заголовок
+article: карточки блога, статьи и т.д. (если убрать его функциональность и логика не сломается)
+header: шапка
+footer: подвал
+nav: навигация
+main: основная часть
+aside: боковая часть
+-->

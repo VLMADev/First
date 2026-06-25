@@ -1,0 +1,13 @@
+{
+  "name": "first-project",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "devDependencies": {
+    "stylelint": "^17.13.0",
+    "stylelint-config-standard": "^40.0.0",
+    "stylelint-order": "^8.1.1",
+    "tailwindcss": "^4.1.18"
+  },
+  "lint:css": "stylelint \"**/*.css\" --fix"
+}

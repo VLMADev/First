@@ -1,0 +1,68 @@
+body {
+  font-family: var(--font-sans), sans-serif;
+  font-size: var(--base-font-size);
+  line-height: 1.5;
+  color: #333;
+
+  background-color: var(--background);
+}
+
+.container {
+  display: flex; /* выравнивание по центру */
+
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+
+  margin: 0 auto;
+
+  block-size: auto; /* сетка */
+  inline-size: 1440px;
+}
+
+.logo {
+  inline-size: 200px;
+ }
+.logo__link {
+    align-items: center;
+
+    vertical-align: middle;
+}
+.menu {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0px 10px;
+
+  inline-size: 400px;
+}
+
+.logo__img {
+  margin: 5px;
+
+  block-size: 50px;
+  inline-size: 50px;
+}
+
+.header::after {
+  content: '';
+
+  display: block;
+
+  border-block-end: 1px solid transparent;
+  border-image: var(--border-gradient) 1;
+  inline-size: 100%;
+}
+
+.login{
+display: flex;
+
+align-items: center;
+justify-content: space-between;
+
+padding: 0px 10px;
+
+inline-size: 250px;
+}

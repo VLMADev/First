@@ -1,0 +1,333 @@
+/* ============================================================= */
+/* Подключение Tailwind CSS v4 и зависимостей                      */
+/* ============================================================= */
+@import "tailwindcss"; /* Ядро Tailwind CSS v4 (база, утилиты, препроцессор) */
+@import "tw-animate-css"; /* Готовые keyframe-анимации (fade, slide и т.п.) для классов animate-* */
+@import "shadcn/tailwind.css"; /* Базовые стили и токены, требуемые компонентами shadcn/ui */
+
+/* ============================================================= */
+/* @theme inline — мост между CSS-переменными и утилитами Tailwind */
+/* Здесь --color-* / --font-* / --radius-* превращаются в классы   */
+/* bg-*, text-*, border-*, font-*, rounded-* и т.д.                */
+/* ============================================================= */
+@theme inline {
+  --font-heading: "Oswald"; /* Шрифт заголовков -> утилита font-heading */
+  --font-sans: "PTSans"; /* Основной шрифт интерфейса -> утилита font-sans */
+  --font-mono: ui-monospace, "Geist Mono", "Geist Mono Fallback", monospace; /* Моноширинный шрифт для кода -> font-mono */
+
+  --color-background: var(--background); /* Цвет фона страницы -> bg-background */
+  --color-foreground: var(--foreground); /* Основной цвет текста -> text-foreground */
+
+  --color-card: var(--card); /* Фон карточек -> bg-card */
+  --color-card-foreground: var(--card-foreground); /* Текст на карточках -> text-card-foreground */
+
+  --color-popover: var(--popover); /* Фон всплывающих окон/меню -> bg-popover */
+  --color-popover-foreground: var(--popover-foreground); /* Текст во всплывающих окнах -> text-popover-foreground */
+
+  --color-primary: var(--primary); /* Главный (акцентный) цвет бренда -> bg-primary */
+  --color-primary-foreground: var(--primary-foreground); /* Текст поверх primary -> text-primary-foreground */
+
+  --color-secondary: var(--secondary); /* Вторичный цвет (менее важные блоки) -> bg-secondary */
+  --color-secondary-foreground: var(--secondary-foreground); /* Текст поверх secondary -> text-secondary-foreground */
+
+  --color-muted: var(--muted); /* Приглушённый фон (фоны секций) -> bg-muted */
+  --color-muted-foreground: var(--muted-foreground); /* Приглушённый текст (подписи, хинты) -> text-muted-foreground */
+
+  --color-accent: var(--accent); /* Цвет наведения/выделения -> bg-accent */
+  --color-accent-foreground: var(--accent-foreground); /* Текст поверх accent -> text-accent-foreground */
+
+  --color-destructive: var(--destructive); /* Цвет опасных действий (удаление, ошибки) -> bg-destructive */
+  --color-destructive-foreground: var(--destructive-foreground); /* Текст поверх destructive -> text-destructive-foreground */
+
+  --color-success: var(--success); /* Цвет успешных действий (выполнено) -> bg-success */
+  --color-success-foreground: var(--success-foreground); /* Текст поверх success -> text-success-foreground */
+
+  --color-warning: var(--warning); /* Цвет предупреждений -> bg-warning */
+  --color-warning-foreground: var(--warning-foreground); /* Текст поверх warning -> text-warning-foreground */
+
+  --color-border: var(--border); /* Цвет рамок и разделителей -> border-border */
+  --color-input: var(--input); /* Цвет рамок полей ввода -> border-input */
+  --color-ring: var(--ring); /* Цвет кольца фокуса -> ring-ring */
+
+  --color-chart-1: var(--chart-1); /* Цвет 1 для графиков и диаграмм */
+  --color-chart-2: var(--chart-2); /* Цвет 2 для графиков и диаграмм */
+  --color-chart-3: var(--chart-3); /* Цвет 3 для графиков и диаграмм */
+  --color-chart-4: var(--chart-4); /* Цвет 4 для графиков и диаграмм */
+  --color-chart-5: var(--chart-5); /* Цвет 5 для графиков и диаграмм */
+
+  --color-sidebar: var(--sidebar); /* Фон бокового меню -> bg-sidebar */
+  --color-sidebar-foreground: var(--sidebar-foreground); /* Текст в боковом меню -> text-sidebar-foreground */
+  --color-sidebar-primary: var(--sidebar-primary); /* Акцент активного пункта в сайдбаре */
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground); /* Текст на активном пункте сайдбара */
+  --color-sidebar-accent: var(--sidebar-accent); /* Фон наведения в сайдбаре */
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground); /* Текст при наведении в сайдбаре */
+  --color-sidebar-border: var(--sidebar-border); /* Рамки/разделители в сайдбаре */
+  --color-sidebar-ring: var(--sidebar-ring); /* Кольцо фокуса в сайдбаре */
+
+  --radius-sm: calc(var(--radius) * 0.6); /* Маленькое скругление (бейджи, мелкие чипы) */
+  --radius-md: calc(var(--radius) * 0.8); /* Среднее скругление (поля ввода, кнопки) */
+  --radius-lg: var(--radius); /* Базовое скругление (карточки) */
+  --radius-xl: calc(var(--radius) * 1.4); /* Крупное скругление (большие карточки) */
+  --radius-2xl: calc(var(--radius) * 1.8); /* Очень крупное скругление (модальные окна) */
+  --radius-3xl: calc(var(--radius) * 2.2); /* Огромное скругление (hero-блоки) */
+  --radius-4xl: calc(var(--radius) * 2.6); /* Максимальное скругление (декоративные блоки) */
+}
+
+/* ============================================================= */
+/* :root — ЕДИНАЯ ТЁМНАЯ ТЕМА проекта. Палитра «Огонь»: светлый      */
+/* текст на угольном фоне + огненный оранж-ред акцент.             */
+/* Переключения тем нет — это единственный источник цвета.         */
+/* Все цвета в OKLCH: oklch(светлота хрома оттенок).                */
+/* ============================================================= */
+:root {
+  --font-heading: "Oswald";
+  --font-sans: "PTSans";
+  --font-mono: ui-monospace, "Geist Mono", monospace;
+  --background: oklch(0.16 0.012 40); /* Фон страницы — глубокий тёплый угольный */
+  --foreground: oklch(0.96 0.008 60); /* Основной текст — тёплый почти белый */
+
+  --card: oklch(0.2 0.014 40); /* Фон карточек — чуть светлее фона, тёплый графит */
+  --card-foreground: oklch(0.96 0.008 60); /* Текст на карточках — тёплый почти белый */
+
+  --popover: oklch(0.2 0.014 40); /* Фон поповеров — тёплый графит */
+  --popover-foreground: oklch(0.96 0.008 60); /* Текст в поповерах — тёплый почти белый */
+
+  --primary: oklch(0.6696 0.219 32.3); /* Главный акцент — огненный оранж-ред */
+  --primary-foreground: oklch(0.99 0.01 60); /* Текст поверх акцента — почти белый */
+
+  --secondary: oklch(0.25 0.01 240); /* Вторичный фон — тёмно-графитовый */
+  --secondary-foreground: oklch(0.94 0.008 60); /* Текст на вторичном фоне — светлый */
+
+  --muted: oklch(0.24 0.013 42); /* Приглушённый фон секций — тёмный графит */
+  --muted-foreground: oklch(0.7 0.015 50); /* Приглушённый текст — тёплый светло-серый */
+
+  --accent: oklch(0.3 0.07 38); /* Цвет наведения — тёмно-оранжевый тон */
+  --accent-foreground: oklch(0.92 0.04 50); /* Текст при наведении — тёплый светлый */
+
+  --destructive: oklch(0.62 0.23 27); /* Опасные действия — красный */
+  --destructive-foreground: oklch(0.99 0.01 60); /* Текст поверх destructive — почти белый */
+
+  --success: oklch(0.65 0.17 145); /* Успешные действия — зелёный */
+  --success-foreground: oklch(0.16 0.02 145); /* Текст поверх success — тёмный */
+
+  --warning: oklch(0.8 0.16 80); /* Предупреждения — янтарно-жёлтый */
+  --warning-foreground: oklch(0.22 0.05 60); /* Текст поверх warning — тёмно-коричневый */
+
+  --border: oklch(0.55 0.01 240); /* Рамки и разделители — тёмный графит */
+  --border-gradient: linear-gradient(to right, transparent 0%, var(--border) 40%, var(--border) 60%, transparent 100%); /* Градиент для разделителя */
+  --input: oklch(0.25 0.01 240); /* Рамки полей ввода — тёмный графит */
+  --ring: oklch(0.6696 0.219 32.3); /* Кольцо фокуса — огненный акцент */
+
+  --chart-1: oklch(0.6696 0.219 32.3); /* График 1 — основной оранж-ред */
+  --chart-2: oklch(0.74 0.17 55); /* График 2 — тёплый оранжевый */
+  --chart-3: oklch(0.6 0.2 25); /* График 3 — глубокий красный */
+  --chart-4: oklch(0.8 0.15 75); /* График 4 — янтарно-жёлтый */
+  --chart-5: oklch(0.52 0.16 30); /* График 5 — тёмно-кирпичный */
+
+  --radius: 0.625rem; /* Базовый радиус скругления (10px) — основа для всех radius-* */
+
+  --sidebar: oklch(0.18 0.013 40); /* Фон сайдбара — тёмный угольный */
+  --sidebar-foreground: oklch(0.96 0.008 60); /* Текст сайдбара — тёплый почти белый */
+  --sidebar-primary: oklch(0.6696 0.219 32.3); /* Активный пункт сайдбара — огненный акцент */
+  --sidebar-primary-foreground: oklch(0.99 0.01 60); /* Текст активного пункта — почти белый */
+  --sidebar-accent: oklch(0.3 0.07 38); /* Наведение в сайдбаре — тёмно-оранжевый тон */
+  --sidebar-accent-foreground: oklch(0.92 0.04 50); /* Текст при наведении в сайдбаре — тёплый светлый */
+  --sidebar-border: oklch(0.25 0.01 240); /* Рамки в сайдбаре — тёмный графит */
+  --sidebar-ring: oklch(0.6696 0.219 32.3); /* Кольцо фокуса в сайдбаре — акцент */
+  color-scheme: dark; /* Сообщаем браузеру тёмную схему для нативных элементов (скроллбары, поля) */
+}
+
+/* ============================================================= */
+/* Базовый слой. Сначала — нормализация (reset), затем глобальные   */
+/* стили проекта. Всё внутри @layer base, чтобы утилиты Tailwind     */
+/* всегда имели приоритет над сбросом.                             */
+/* ============================================================= */
+@layer base {
+  /* --- Нормализация блочной модели --- */
+  *,
+  ::before,
+  ::after {
+    box-sizing: border-box;
+
+    @apply font-sans;
+  }
+
+  /* Убираем внутренние отступы слева у списков с атрибутом class */
+  :where(ul, ol):where([class]) {
+    padding-inline-start: 0;
+  }
+
+  /* Убираем внешние отступы body и нужным тегам с атрибутом class */
+  body,
+  :where(blockquote, figure, fieldset):where([class]) {
+    margin: 0;
+  }
+
+  /* Убираем вертикальные внешние отступы нужным тегам с атрибутом class */
+  :where(h1, h2, h3, h4, h5, h6, p, ul, ol, dl):where([class]) {
+    margin-block: 0;
+  }
+
+  :where(dd[class]) {
+    margin-inline-start: 0;
+  }
+
+  :where(fieldset[class]) {
+    padding: 0;
+
+    border: none;
+  }
+
+  /* Убираем стандартный маркер у списков с атрибутом class */
+  :where(ul[class]) {
+    list-style: none;
+  }
+
+  :where(address[class]) {
+    font-style: normal;
+  }
+
+  /* Обнуляем вертикальные отступы параграфа + ло��альная переменная отступа вниз */
+  p {
+    --paragraph-margin-block-end: 24px;
+    margin-block: 0;
+  }
+
+  /* Отступ вниз для параграфа без class, который не последний среди соседей */
+  p:where(:not([class]):not(:last-child)) {
+    margin-block-end: var(--paragraph-margin-block-end);
+  }
+
+  /* Упрощаем работу с изображениями и видео */
+  img,
+  video {
+    display: block;
+
+    block-size: auto;
+    max-inline-size: 100%;
+  }
+
+  /* Наследуем свойства шрифта для полей ввода */
+  input,
+  textarea,
+  select,
+  button {
+    font: inherit;
+  }
+
+  /* Нормализация высоты ссылки при инспектировании в DevTools */
+  a:where([class]) {
+    display: inline-flex;
+
+    text-decoration: none;
+  }
+
+  /* Курсор-рука при наведении */
+  button,
+  label {
+    cursor: pointer;
+  }
+
+  /* Убираем серую подсветку при тапе на мобильных устройствах */
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Единый цвет для svg-элементов (кроме fill="none" или url(...)) */
+  :where([fill]:not([fill="none"], [fill^="url"])) {
+    fill: currentColor;
+  }
+
+  /* Единый цвет для svg-элементов (кроме stroke="none" или url(...)) */
+  :where([stroke]:not([stroke="none"], [stroke^="url"])) {
+    stroke: currentColor;
+  }
+
+  /* Чиним задержку смены цвета у svg-элементов */
+  svg * {
+    transition-property: fill, stroke;
+  }
+
+  /* Классический 'collapse' вид для рамок таблиц */
+  :where(table) {
+    border-color: currentColor;
+
+    border-collapse: collapse;
+  }
+
+  /* --- Глобальные стили проекта --- */
+  * {
+    @apply border-border outline-ring/50; /* Единый цвет рамок и полупрозрачный контур фокуса */
+  }
+
+  html {
+    scroll-behavior: smooth; /* Плавная прокрутка по якорным ссылкам */
+
+    block-size: 100%; /* Пригодится, чтобы «прижать» футер к низу страницы */
+    scrollbar-gutter: stable; /* Убираем горизонтальный скачок при появлении скроллбара */
+    text-rendering: optimizeLegibility; /* Приоритет читаемости: кернинг и лигатуры */
+    -webkit-text-size-adjust: 100%; /* Запрещаем мобильным браузерам менять размер текста */
+    @apply font-sans antialiased; /* Основной шрифт + сглаживание для всего документа */
+  }
+
+  body {
+    line-height: 1.5; /* Унифицированный интерлиньяж */
+
+    min-block-size: 100svh; /* Минимальная высота во весь экран (учитывает мобильные панели) */
+    @apply bg-background text-foreground; /* Тематический фон и цвет текста */
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    text-wrap: balance; /* Сбалансированный перенос строк в заголовках */
+
+    @apply font-heading; /* Все заголовки используют акцидентный шрифт Oswald */
+  }
+
+  p {
+    text-wrap: pretty; /* Аккуратные переносы в абзацах (без «висячих» слов) */
+  }
+
+  ::selection {
+    @apply bg-primary text-primary-foreground; /* Выделение текста — в фирменных цветах бренда */
+  }
+
+  /* Отключаем анимации и переходы для пользователей с prefers-reduced-motion */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      scroll-behavior: auto !important;
+
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+}
+
+/* ============================================================= */
+/* Локальные шрифты. Имена ДОЛЖНЫ совпадать с --font-* в @theme.    */
+/* Файлы ожидаются в /public/fonts/.                               */
+/* ============================================================= */
+@font-face {
+  font-family: "Oswald"; /* Имя совпадает с --font-heading -> класс font-heading */
+  font-weight: 700; /* Жирное начертание для заголовков */
+  font-style: normal;
+
+  font-display: swap; /* Сначала показываем фолбэк, затем подменяем (без «мигания») */
+  src: url(/fonts/Oswald.woff2) format("woff2");
+}
+
+@font-face {
+  font-family: "PTSans"; /* Имя совпадает с --font-sans -> класс font-sans */
+  font-weight: 400; /* Обычное начертание для текста интерфейса */
+  font-style: normal;
+
+  font-display: swap; /* Плавная подмена шрифта без скачка раскладки */
+  src: url(/fonts/PTSans.woff2) format("woff2");
+}
